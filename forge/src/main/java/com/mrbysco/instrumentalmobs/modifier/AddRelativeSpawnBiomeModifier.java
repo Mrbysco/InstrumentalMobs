@@ -5,6 +5,8 @@ import com.mrbysco.instrumentalmobs.init.InstrumentalModifiers;
 import net.minecraft.core.Holder;
 import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedList;
+import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
@@ -30,7 +32,7 @@ public record AddRelativeSpawnBiomeModifier(EntityType<?> originalType,
 			for (Weighted<SpawnerData> entry : spawnsList) {
 				EntityType<?> type = entry.value().type();
 				if (type == originalType) {
-					addedSpawns.add(new Weighted<>(new SpawnerData(newType, entry.value().minCount(), entry.value().maxCount()),
+					addedSpawns.add(new Weighted<>(new SpawnerData(newType, entry.value().count()),
 							Math.min(1, entry.weight() / relativeWeight)));
 				}
 			}

@@ -65,7 +65,8 @@ public class InstrumentalAdvancementProvider extends FabricAdvancementProvider {
 						EntityPredicate.Builder.entity().of(holdergetter, InstrumentalEntities.MICROPHONE_GHAST.get())
 				))
 				.requirements(AdvancementRequirements.Strategy.OR)
-				.save(consumer, rootID("root"));
+				.build(rootID("root"));
+		consumer.accept(root);
 
 		//Generate an advancement for every instrument
 		addInstrumentAdvancement(consumer, InstrumentalRegistry.CYMBALS, root);
@@ -90,11 +91,11 @@ public class InstrumentalAdvancementProvider extends FabricAdvancementProvider {
 		Identifier registryLocation = registryObject.getId();
 		Item item = registryObject.get();
 		if (registryLocation != null) {
-			Advancement.Builder.advancement()
+			consumer.accept(Advancement.Builder.advancement()
 					.display(simpleDisplay(item, registryLocation.getPath()))
 					.parent(root)
 					.addCriterion("instrument", InventoryChangeTrigger.TriggerInstance.hasItems(item))
-					.save(consumer, rootID(registryLocation.getPath()));
+					.build(rootID(registryLocation.getPath())));
 		}
 	}
 
@@ -143,7 +144,7 @@ public class InstrumentalAdvancementProvider extends FabricAdvancementProvider {
 	 * @param name The name of the advancement.
 	 * @return The advancement ID.
 	 */
-	private static String rootID(String name) {
-		return Constants.modLoc("main/" + name).toString();
+	private static Identifier rootID(String name) {
+		return Constants.modLoc("main/" + name);
 	}
 }

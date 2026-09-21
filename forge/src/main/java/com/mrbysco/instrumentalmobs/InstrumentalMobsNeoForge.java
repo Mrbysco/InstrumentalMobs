@@ -9,7 +9,7 @@ import com.mrbysco.instrumentalmobs.registration.InstrumentalEntities;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.monster.Ghast;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.spider.Spider;
@@ -61,7 +61,7 @@ public class InstrumentalMobsNeoForge {
 		event.put(InstrumentalEntities.FRENCH_HORN_CREEPER.get(), Creeper.createAttributes().build());
 		event.put(InstrumentalEntities.MARACA_SPIDER.get(), Spider.createAttributes().build());
 		event.put(InstrumentalEntities.MICROPHONE_GHAST.get(), Ghast.createAttributes().build());
-		event.put(InstrumentalEntities.TUBA_ENDERMAN.get(), EnderMan.createAttributes().build());
+		event.put(InstrumentalEntities.TUBA_ENDERMAN.get(), Enderman.createAttributes().build());
 		event.put(InstrumentalEntities.XYLOPHONE_SKELETON.get(), AbstractSkeleton.createAttributes().build());
 		event.put(InstrumentalEntities.TRUMPET_SKELETON.get(), AbstractSkeleton.createAttributes().build());
 	}

@@ -27,6 +27,7 @@ import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -89,14 +90,13 @@ public class MaracaSpider extends Spider implements IInstrumentalMobs {
 			super.stop();
 			MaracaSpider spider = (MaracaSpider) this.mob;
 			spider.setAttacking(false);
-			spider.swinging = false;
 		}
 
 		public void start() {
 			super.start();
 			MaracaSpider spider = (MaracaSpider) this.mob;
 			spider.setAttacking(true);
-			spider.swing(InteractionHand.MAIN_HAND);
+			spider.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
 		}
 
 		protected double getAttackReachSqr(LivingEntity attackTarget) {

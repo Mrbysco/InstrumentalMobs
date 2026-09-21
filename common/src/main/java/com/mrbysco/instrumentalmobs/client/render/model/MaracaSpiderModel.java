@@ -84,12 +84,12 @@ public class MaracaSpiderModel extends EntityModel<MaracaRenderState> implements
 	@Override
 	public void translateToHand(EntityRenderState renderState, HumanoidArm arm, PoseStack poseStack) {
 		this.getLegForSide(arm).translateAndRotate(poseStack);
-		poseStack.mulPose(Axis.XP.rotation(-90.0F));
-		poseStack.mulPose(Axis.YP.rotation(180.0F));
-		poseStack.mulPose(Axis.XP.rotation(90.0F));
+		poseStack.rotateDegrees(Axis.XP, (-90.0F));
+		poseStack.rotateDegrees(Axis.YP, (180.0F));
+		poseStack.rotateDegrees(Axis.XP, (90.0F));
 		boolean flag = arm == HumanoidArm.LEFT;
 
-		poseStack.mulPose(Axis.of(new Vector3f(0.0F, flag ? -0.23F : 0.23F, flag ? -0.23F : 0.23F)).rotationDegrees(90F));
+		poseStack.rotateDegrees(Axis.of(new Vector3f(0.0F, flag ? -0.23F : 0.23F, flag ? -0.23F : 0.23F)), (90F));
 
 		poseStack.translate((float) (flag ? 0.315F : -0.6125F), flag ? -0.125F : -1.3125F, flag ? -0.6875F : 0.425F);
 	}

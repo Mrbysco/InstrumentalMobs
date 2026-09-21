@@ -23,9 +23,9 @@ public class FrenchHornLayer extends RenderLayer<FrenchRenderState, FrenchHornCr
 			this.getParentModel().getHead().translateAndRotate(poseStack);
 
 			poseStack.scale(0.75F, 0.75F, 0.75F);
-			poseStack.mulPose(Axis.YP.rotationDegrees(90F));
+			poseStack.rotateDegrees(Axis.YP, (90F));
 			poseStack.translate(0.85F, 0.15F, 0.0F);
-			poseStack.mulPose(Axis.ZP.rotationDegrees(-20F));
+			poseStack.rotateDegrees(Axis.ZP, (-20F));
 
 			stack.submit(poseStack, submitNodeCollector, packedLight, OverlayTexture.NO_OVERLAY, state.outlineColor);
 

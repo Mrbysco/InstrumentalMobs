@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "instrumentalmobs:maracas"
+        "recipes": "instrumentalmobs:maracas"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

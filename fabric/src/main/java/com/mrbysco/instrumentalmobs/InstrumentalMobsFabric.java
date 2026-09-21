@@ -16,7 +16,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.monster.Ghast;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
@@ -56,7 +56,7 @@ public class InstrumentalMobsFabric implements ModInitializer {
 		FabricDefaultAttributeRegistry.register(InstrumentalEntities.FRENCH_HORN_CREEPER.get(), Creeper.createAttributes().build());
 		FabricDefaultAttributeRegistry.register(InstrumentalEntities.MARACA_SPIDER.get(), Spider.createAttributes().build());
 		FabricDefaultAttributeRegistry.register(InstrumentalEntities.MICROPHONE_GHAST.get(), Ghast.createAttributes().build());
-		FabricDefaultAttributeRegistry.register(InstrumentalEntities.TUBA_ENDERMAN.get(), EnderMan.createAttributes().build());
+		FabricDefaultAttributeRegistry.register(InstrumentalEntities.TUBA_ENDERMAN.get(), Enderman.createAttributes().build());
 		FabricDefaultAttributeRegistry.register(InstrumentalEntities.XYLOPHONE_SKELETON.get(), AbstractSkeleton.createAttributes().build());
 		FabricDefaultAttributeRegistry.register(InstrumentalEntities.TRUMPET_SKELETON.get(), AbstractSkeleton.createAttributes().build());
 	}

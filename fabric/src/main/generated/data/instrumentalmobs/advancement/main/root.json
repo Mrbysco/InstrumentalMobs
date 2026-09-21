@@ -2,99 +2,85 @@
   "criteria": {
     "cymbal_husk": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "instrumentalmobs:cymbal_husk"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "instrumentalmobs:cymbal_husk"
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     },
     "drum_zombie": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "instrumentalmobs:drum_zombie"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "instrumentalmobs:drum_zombie"
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     },
     "french_horn_creeper": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "instrumentalmobs:french_horn_creeper"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "instrumentalmobs:french_horn_creeper"
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     },
     "maraca_spider": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "instrumentalmobs:maraca_spider"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "instrumentalmobs:maraca_spider"
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     },
     "microphone_ghast": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "instrumentalmobs:microphone_ghast"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "instrumentalmobs:microphone_ghast"
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     },
     "tuba_enderman": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "instrumentalmobs:tuba_enderman"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "instrumentalmobs:tuba_enderman"
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     },
     "xylophone_skeleton": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "instrumentalmobs:xylophone_skeleton"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "instrumentalmobs:xylophone_skeleton"
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     }

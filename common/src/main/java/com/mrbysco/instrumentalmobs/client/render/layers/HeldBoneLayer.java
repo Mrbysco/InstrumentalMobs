@@ -50,14 +50,14 @@ public class HeldBoneLayer extends RenderLayer<XylophoneRenderState, XylophoneSk
 
 			this.getParentModel().translateToHand(state, arm, poseStack);
 
-			poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
-			poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+			poseStack.rotateDegrees(Axis.XP, (-90.0F));
+			poseStack.rotateDegrees(Axis.YP, (180.0F));
 			boolean flag = arm == HumanoidArm.LEFT;
 			boolean flag2 = state.isPlaying;
 			if (flag2) {
 				poseStack.scale(0.75F, 0.75F, 0.75F);
 				poseStack.translate(0.0F, -0.225F, -0.5F);
-				poseStack.mulPose(Axis.of(new Vector3f(1.0F, flag ? -0.2F : 0.2F, flag ? -0.2F : 0.2F)).rotationDegrees(45.0F));
+				poseStack.rotateDegrees(Axis.of(new Vector3f(1.0F, flag ? -0.2F : 0.2F, flag ? -0.2F : 0.2F)), (45.0F));
 			}
 			poseStack.translate((double) ((float) (flag ? -1 : 1) / 16.0F), 0.125D, -0.625D);
 			stack.submit(poseStack, submitNodeCollector, packedLight, OverlayTexture.NO_OVERLAY, state.outlineColor);

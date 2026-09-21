@@ -37,8 +37,8 @@ public class MaracasLayer extends RenderLayer<MaracaRenderState, MaracaSpiderMod
 		if (!stack.isEmpty()) {
 			poseStack.pushPose();
 			this.getParentModel().translateToHand(state, handSide, poseStack);
-			poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
-			poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+			poseStack.rotateDegrees(Axis.XP, (-90.0F));
+			poseStack.rotateDegrees(Axis.YP, (180.0F));
 			boolean flag = handSide == HumanoidArm.LEFT;
 			poseStack.translate((double) ((float) (flag ? -1 : 1) / 16.0F), 0.125D, -0.625D);
 

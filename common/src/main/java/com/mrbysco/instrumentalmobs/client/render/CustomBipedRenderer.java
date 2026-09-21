@@ -38,8 +38,8 @@ public abstract class CustomBipedRenderer<T extends Mob, S extends HumanoidRende
 		return ArmPose.EMPTY;
 	}
 
-	public static void extractHumanoidRenderState(LivingEntity entity, HumanoidRenderState reusedState, float partialTick, ItemModelResolver itemModelResolver) {
-		ArmedEntityRenderState.extractArmedEntityRenderState(entity, reusedState, itemModelResolver, partialTick);
+	public static void extractHumanoidRenderState(LivingEntity entity, HumanoidRenderState reusedState, float partialTicks, ItemModelResolver itemModelResolver) {
+		ArmedEntityRenderState.extractArmedEntityRenderState(entity, reusedState, itemModelResolver, partialTicks);
 		reusedState.isCrouching = entity.isCrouching();
 		reusedState.isFallFlying = entity.isFallFlying();
 		reusedState.isVisuallySwimming = entity.isVisuallySwimming();
@@ -55,16 +55,14 @@ public abstract class CustomBipedRenderer<T extends Mob, S extends HumanoidRende
 			reusedState.speedValue = 1.0F;
 		}
 
-		reusedState.attackTime = entity.getAttackAnim(partialTick);
-		reusedState.swimAmount = entity.getSwimAmount(partialTick);
-		reusedState.attackArm = getAttackArm(entity);
+		reusedState.swimAmount = entity.getSwimAmount(partialTicks);
 		reusedState.useItemHand = entity.getUsedItemHand();
-		reusedState.maxCrossbowChargeDuration = (float) CrossbowItem.getChargeDuration(entity.getUseItem(), entity);
-		reusedState.ticksUsingItem = entity.getTicksUsingItem();
+		reusedState.maxCrossbowChargeDuration = (float)CrossbowItem.getChargeDuration(entity.getUseItem(), entity);
+		reusedState.ticksUsingItem = entity.getTicksUsingItem(partialTicks);
 		reusedState.isUsingItem = entity.isUsingItem();
-		reusedState.elytraRotX = entity.elytraAnimationState.getRotX(partialTick);
-		reusedState.elytraRotY = entity.elytraAnimationState.getRotY(partialTick);
-		reusedState.elytraRotZ = entity.elytraAnimationState.getRotZ(partialTick);
+		reusedState.elytraRotX = entity.elytraAnimationState.getRotX(partialTicks);
+		reusedState.elytraRotY = entity.elytraAnimationState.getRotY(partialTicks);
+		reusedState.elytraRotZ = entity.elytraAnimationState.getRotZ(partialTicks);
 		reusedState.headEquipment = getEquipmentIfRenderable(entity, EquipmentSlot.HEAD);
 		reusedState.chestEquipment = getEquipmentIfRenderable(entity, EquipmentSlot.CHEST);
 		reusedState.legsEquipment = getEquipmentIfRenderable(entity, EquipmentSlot.LEGS);
@@ -74,11 +72,6 @@ public abstract class CustomBipedRenderer<T extends Mob, S extends HumanoidRende
 	private static ItemStack getEquipmentIfRenderable(LivingEntity entity, EquipmentSlot slot) {
 		ItemStack itemstack = entity.getItemBySlot(slot);
 		return HumanoidArmorLayer.shouldRender(itemstack, slot) ? itemstack.copy() : ItemStack.EMPTY;
-	}
-
-	private static HumanoidArm getAttackArm(LivingEntity entity) {
-		HumanoidArm humanoidarm = entity.getMainArm();
-		return entity.swingingArm == InteractionHand.MAIN_HAND ? humanoidarm : humanoidarm.getOpposite();
 	}
 
 	/**

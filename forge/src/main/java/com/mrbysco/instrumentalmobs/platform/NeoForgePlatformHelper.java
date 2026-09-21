@@ -5,7 +5,7 @@ import com.mrbysco.instrumentalmobs.registration.InstrumentalRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -39,7 +39,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 	}
 
 	@Override
-	public boolean isEnderMask(ItemStack stack, Player player, EnderMan enderMan) {
+	public boolean isEnderMask(ItemStack stack, Player player, Enderman enderman) {
 		return stack.getItem() == Blocks.CARVED_PUMPKIN.asItem();
 	}
 }

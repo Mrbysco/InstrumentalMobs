@@ -24,9 +24,9 @@ public class TubaEndermanHeldItemLayer extends RenderLayer<EndermanRenderState, 
 			this.getParentModel().getHead().translateAndRotate(poseStack);
 
 			poseStack.translate(0.0F, -0.73F, -0.775F);
-			poseStack.mulPose(Axis.ZP.rotationDegrees(-90F));
-			poseStack.mulPose(Axis.XP.rotationDegrees(90F));
-			poseStack.mulPose(Axis.ZP.rotationDegrees(-10F));
+			poseStack.rotateDegrees(Axis.ZP, (-90F));
+			poseStack.rotateDegrees(Axis.XP, (90F));
+			poseStack.rotateDegrees(Axis.ZP, (-10F));
 
 			poseStack.translate(-0.8F, 0.0F, 0.0F);
 

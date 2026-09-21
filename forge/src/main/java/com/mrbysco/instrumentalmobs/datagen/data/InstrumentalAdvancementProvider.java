@@ -14,12 +14,11 @@ import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.advancements.triggers.KilledTrigger;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
+import net.minecraft.core.registries.SingleRegistryBootstrap;
 import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.data.advancements.AdvancementSubProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
@@ -30,68 +29,68 @@ import net.minecraft.world.level.ItemLike;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.Consumer;
 
-public class InstrumentalAdvancementProvider extends AdvancementProvider {
+public class InstrumentalAdvancementProvider {
 
-	public InstrumentalAdvancementProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(packOutput, lookupProvider, List.of(new InstrumentalAdvancements()));
+	public static SingleRegistryBootstrap<Advancement> create() {
+		return new AdvancementProvider(List.of(InstrumentalAdvancements::new));
 	}
 
-	public static class InstrumentalAdvancements implements AdvancementSubProvider {
-		public InstrumentalAdvancements() {
+	public static class InstrumentalAdvancements extends AdvancementSubProvider {
+		private final HolderGetter<EntityType<?>> entities;
+
+		public InstrumentalAdvancements(BootstrapContext<Advancement> output) {
+			super(output);
+			this.entities = output.lookup(Registries.ENTITY_TYPE);
 		}
 
 		@Override
-		public void generate(Provider provider, Consumer<AdvancementHolder> consumer) {
-			HolderGetter<EntityType<?>> holdergetter = provider.lookupOrThrow(Registries.ENTITY_TYPE);
+		public void generate() {
 			//Root advancement
 			AdvancementHolder root = Advancement.Builder.advancement()
 					.display(rootDisplay(Items.NOTE_BLOCK, advancementPrefix("root" + ".title"),
 							advancementPrefix("root" + ".desc"),
 							Identifier.withDefaultNamespace("textures/block/yellow_wool.png")))
 					.addCriterion("french_horn_creeper", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(holdergetter, InstrumentalEntities.FRENCH_HORN_CREEPER.get())))
+							.of(entities, InstrumentalEntities.FRENCH_HORN_CREEPER.get())))
 					.addCriterion("tuba_enderman", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(holdergetter, InstrumentalEntities.TUBA_ENDERMAN.get())))
+							.of(entities, InstrumentalEntities.TUBA_ENDERMAN.get())))
 					.addCriterion("drum_zombie", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(holdergetter, InstrumentalEntities.DRUM_ZOMBIE.get())))
+							.of(entities, InstrumentalEntities.DRUM_ZOMBIE.get())))
 					.addCriterion("cymbal_husk", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(holdergetter, InstrumentalEntities.CYMBAL_HUSK.get())))
+							.of(entities, InstrumentalEntities.CYMBAL_HUSK.get())))
 					.addCriterion("xylophone_skeleton", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(holdergetter, InstrumentalEntities.XYLOPHONE_SKELETON.get())))
+							.of(entities, InstrumentalEntities.XYLOPHONE_SKELETON.get())))
 					.addCriterion("maraca_spider", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(holdergetter, InstrumentalEntities.MARACA_SPIDER.get())))
+							.of(entities, InstrumentalEntities.MARACA_SPIDER.get())))
 					.addCriterion("microphone_ghast", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(holdergetter, InstrumentalEntities.MICROPHONE_GHAST.get())))
-					.requirements(AdvancementRequirements.Strategy.OR).save(consumer, rootID("root"));
+							.of(entities, InstrumentalEntities.MICROPHONE_GHAST.get())))
+					.requirements(AdvancementRequirements.Strategy.OR).save(this.output, rootID("root"));
 
 			//Generate an advancement for every instrument
-			addInstrumentAdvancement(consumer, InstrumentalRegistry.CYMBALS, root);
-			addInstrumentAdvancement(consumer, InstrumentalRegistry.DRUM_ITEM, root);
-			addInstrumentAdvancement(consumer, InstrumentalRegistry.FRENCH_HORN, root);
-			addInstrumentAdvancement(consumer, InstrumentalRegistry.MARACAS, root);
-			addInstrumentAdvancement(consumer, InstrumentalRegistry.MICROPHONE, root);
-			addInstrumentAdvancement(consumer, InstrumentalRegistry.TUBA, root);
-			addInstrumentAdvancement(consumer, InstrumentalRegistry.XYLOPHONE, root);
-			addInstrumentAdvancement(consumer, InstrumentalRegistry.TRUMPET, root);
+			addInstrumentAdvancement(InstrumentalRegistry.CYMBALS, root);
+			addInstrumentAdvancement(InstrumentalRegistry.DRUM_ITEM, root);
+			addInstrumentAdvancement(InstrumentalRegistry.FRENCH_HORN, root);
+			addInstrumentAdvancement(InstrumentalRegistry.MARACAS, root);
+			addInstrumentAdvancement(InstrumentalRegistry.MICROPHONE, root);
+			addInstrumentAdvancement(InstrumentalRegistry.TUBA, root);
+			addInstrumentAdvancement(InstrumentalRegistry.XYLOPHONE, root);
+			addInstrumentAdvancement(InstrumentalRegistry.TRUMPET, root);
 		}
 
 		/**
 		 * Generate an advancement for picking up an instrument
 		 *
-		 * @param consumer       The consumer to add the advancement to
 		 * @param registryObject The registry object of the instrument
 		 * @param root           The root advancement
 		 */
-		public static void addInstrumentAdvancement(Consumer<AdvancementHolder> consumer, RegistryObject<Item> registryObject, AdvancementHolder root) {
+		public void addInstrumentAdvancement(RegistryObject<Item> registryObject, AdvancementHolder root) {
 			Identifier registryLocation = registryObject.getId();
 			Item item = registryObject.get();
 			if (registryLocation != null) {
 				Advancement.Builder.advancement().display(simpleDisplay(item, registryLocation.getPath())).parent(root)
 						.addCriterion("instrument", InventoryChangeTrigger.TriggerInstance.hasItems(item))
-						.save(consumer, rootID(registryLocation.getPath()));
+						.save(this.output, rootID(registryLocation.getPath()));
 			}
 		}
 
@@ -104,7 +103,7 @@ public class InstrumentalAdvancementProvider extends AdvancementProvider {
 		 * @param background The background texture.
 		 * @return The DisplayInfo object.
 		 */
-		protected static DisplayInfo rootDisplay(ItemLike icon, String titleKey, String descKey, Identifier background) {
+		protected DisplayInfo rootDisplay(ItemLike icon, String titleKey, String descKey, Identifier background) {
 			return new DisplayInfo(new ItemStackTemplate(icon.asItem()), Component.translatable(titleKey),
 					Component.translatable(descKey), Optional.of(new ClientAsset.ResourceTexture(background)),
 					AdvancementType.TASK, true, true, false);
@@ -117,7 +116,7 @@ public class InstrumentalAdvancementProvider extends AdvancementProvider {
 		 * @param name The name of the advancement.
 		 * @return The DisplayInfo object.
 		 */
-		protected static DisplayInfo simpleDisplay(ItemLike icon, String name) {
+		protected DisplayInfo simpleDisplay(ItemLike icon, String name) {
 			return new DisplayInfo(new ItemStackTemplate(icon.asItem()), Component.translatable(advancementPrefix(name + ".title")), Component.translatable(advancementPrefix(name + ".desc")), Optional.empty(), AdvancementType.TASK, true, false, false);
 		}
 
@@ -127,7 +126,7 @@ public class InstrumentalAdvancementProvider extends AdvancementProvider {
 		 * @param name The name of the advancement.
 		 * @return The prefix.
 		 */
-		private static String advancementPrefix(String name) {
+		private String advancementPrefix(String name) {
 			return "advancement." + Constants.MOD_ID + "." + name;
 		}
 
@@ -137,7 +136,7 @@ public class InstrumentalAdvancementProvider extends AdvancementProvider {
 		 * @param name The name of the advancement.
 		 * @return The advancement ID.
 		 */
-		private static String rootID(String name) {
+		private String rootID(String name) {
 			return Constants.modLoc("main/" + name).toString();
 		}
 	}

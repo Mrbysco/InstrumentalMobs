@@ -10,7 +10,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -22,8 +24,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
@@ -48,87 +50,94 @@ public class InstrumentalEntityLootProvider extends SimpleFabricLootTableSubProv
 	@Override
 	public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> biConsumer) {
 		HolderLookup.Provider registryLookup = this.registries.join();
-		HolderGetter<EntityType<?>> holdergetter = registryLookup.lookupOrThrow(Registries.ENTITY_TYPE);
+		HolderGetter<EntityType<?>> entities = registryLookup.lookupOrThrow(Registries.ENTITY_TYPE);
+		HolderGetter<Enchantment> enchantments = registryLookup.lookupOrThrow(Registries.ENCHANTMENT);
+		HolderGetter<Item> items = registryLookup.lookupOrThrow(Registries.ITEM);
 		biConsumer.accept(CYMBAL_HUSK.get().getDefaultLootTable().get(), LootTable.lootTable()
 				.withPool(LootPool.lootPool()
-						.setRolls(ConstantValue.exactly(1))
+						.setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.ROTTEN_FLESH)
-								.apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registryLookup, UniformGenerator.between(0.0F, 1.0F)))))
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F)))))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.IRON_INGOT))
 						.add(LootItem.lootTableItem(Items.CARROT))
 						.add(LootItem.lootTableItem(Items.POTATO))
 						.when(LootItemKilledByPlayerCondition.killedByPlayer())
-						.when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(registryLookup, 0.025F, 0.01F))));
+						.when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.025F, 0.01F))));
 		biConsumer.accept(DRUM_ZOMBIE.get().getDefaultLootTable().get(), LootTable.lootTable()
 				.withPool(LootPool.lootPool()
-						.setRolls(ConstantValue.exactly(1))
+						.setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.ROTTEN_FLESH)
-								.apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registryLookup, UniformGenerator.between(0.0F, 1.0F)))))
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F)))))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.IRON_INGOT))
 						.add(LootItem.lootTableItem(Items.CARROT))
 						.add(LootItem.lootTableItem(Items.POTATO))
 						.when(LootItemKilledByPlayerCondition.killedByPlayer())
-						.when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(registryLookup, 0.025F, 0.01F))));
+						.when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.025F, 0.01F))));
 		biConsumer.accept(FRENCH_HORN_CREEPER.get().getDefaultLootTable().get(), LootTable.lootTable()
 				.withPool(LootPool.lootPool()
-						.setRolls(ConstantValue.exactly(1))
+						.setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.GUNPOWDER)
-								.apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registryLookup, UniformGenerator.between(0.0F, 1.0F)))))
-				.withPool(LootPool.lootPool().add(TagEntry.expandTag(ItemTags.CREEPER_DROP_MUSIC_DISCS))
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F)))))
+				.withPool(LootPool.lootPool().add(TagEntry.expandTag(items.getOrThrow(ItemTags.CREEPER_DROP_MUSIC_DISCS)))
 						.when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.ATTACKER, EntityPredicate.Builder.entity()
-								.of(holdergetter, EntityTypeTags.SKELETONS)))));
+								.of(entities, EntityTypeTags.SKELETONS)))));
 		biConsumer.accept(MARACA_SPIDER.get().getDefaultLootTable().get(), LootTable.lootTable()
 				.withPool(LootPool.lootPool()
-						.setRolls(ConstantValue.exactly(1))
+						.setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.STRING)
-								.apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registryLookup, UniformGenerator.between(0.0F, 1.0F)))))
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F)))))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.SPIDER_EYE)
-								.apply(SetItemCountFunction.setCount(UniformGenerator.between(-1.0F, 1.0F)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registryLookup, UniformGenerator.between(0.0F, 1.0F))))
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(-1, 1)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F))))
 						.when(LootItemKilledByPlayerCondition.killedByPlayer())));
 		biConsumer.accept(MICROPHONE_GHAST.get().getDefaultLootTable().get(), LootTable.lootTable()
 				.withPool(LootPool.lootPool()
-						.setRolls(ConstantValue.exactly(1))
+						.setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.GHAST_TEAR)
-								.apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registryLookup, UniformGenerator.between(0.0F, 1.0F)))))
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 1)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F)))))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.GUNPOWDER)
-								.apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registryLookup, UniformGenerator.between(0.0F, 1.0F))))));
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F))))));
 		biConsumer.accept(TUBA_ENDERMAN.get().getDefaultLootTable().get(), LootTable.lootTable()
 				.withPool(LootPool.lootPool()
-						.setRolls(ConstantValue.exactly(1))
+						.setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.ENDER_PEARL)
-								.apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registryLookup, UniformGenerator.between(0.0F, 1.0F))))));
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 1)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F))))));
 		biConsumer.accept(XYLOPHONE_SKELETON.get().getDefaultLootTable().get(), LootTable.lootTable()
 
 				.withPool(LootPool.lootPool()
-						.setRolls(ConstantValue.exactly(1))
+						.setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.ARROW)
-								.apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registryLookup, UniformGenerator.between(0.0F, 1.0F)))))
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F)))))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.BONE)
-								.apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registryLookup, UniformGenerator.between(0.0F, 1.0F))))));
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F))))));
 		biConsumer.accept(TRUMPET_SKELETON.get().getDefaultLootTable().get(), LootTable.lootTable()
 				.withPool(LootPool.lootPool()
-						.setRolls(ConstantValue.exactly(1))
+						.setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.ARROW)
-								.apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registryLookup, UniformGenerator.between(0.0F, 1.0F)))))
-				.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F)))))
+				.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 						.add(LootItem.lootTableItem(Items.BONE)
-								.apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(registryLookup, UniformGenerator.between(0.0F, 1.0F))))));
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
+								.apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F))))));
+	}
+
+	@Override
+	public void run() {
+
 	}
 }

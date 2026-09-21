@@ -1,7 +1,7 @@
 package com.mrbysco.instrumentalmobs.platform.services;
 
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -28,8 +28,8 @@ public interface IPlatformHelper {
 	 *
 	 * @param stack    The stack to check
 	 * @param player   The player to check
-	 * @param enderMan The enderman to check
+	 * @param enderman The enderman to check
 	 * @return If it stops endermen from targeting the player
 	 */
-	boolean isEnderMask(ItemStack stack, Player player, EnderMan enderMan);
+	boolean isEnderMask(ItemStack stack, Player player, Enderman enderman);
 }

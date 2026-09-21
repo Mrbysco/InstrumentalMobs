@@ -29,7 +29,7 @@ public class DrumLayer extends RenderLayer<DrumRenderState, ZombieModel<DrumRend
 				poseStack.translate(0.0D, 0.75D, 0.0D);
 				poseStack.scale(f, f, f);
 			}
-			poseStack.mulPose(Axis.XP.rotationDegrees(-10F));
+			poseStack.rotateDegrees(Axis.XP, (-10F));
 
 			stack.submit(poseStack, submitNodeCollector, packedLight, OverlayTexture.NO_OVERLAY, state.outlineColor);
 

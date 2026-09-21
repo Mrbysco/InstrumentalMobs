@@ -28,7 +28,7 @@ public class CymbalHuskModel<S extends CymbalRenderState> extends ZombieModel<S>
 	public void translateToHand(CymbalRenderState renderState, HumanoidArm arm, PoseStack poseStack) {
 		boolean flag = arm == HumanoidArm.LEFT;
 		poseStack.translate(flag ? 0.15D : -0.15D, 0.25D, 0.075D);
-		poseStack.mulPose(Axis.YP.rotationDegrees(flag ? 25F : -25F));
+		poseStack.rotateDegrees(Axis.YP, (flag ? 25F : -25F));
 		super.translateToHand(renderState, arm, poseStack);
 	}
 }

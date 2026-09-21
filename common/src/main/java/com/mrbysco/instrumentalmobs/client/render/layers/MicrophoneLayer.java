@@ -22,7 +22,7 @@ public class MicrophoneLayer extends RenderLayer<MicrophoneRenderState, GhastMod
 		if (!stack.isEmpty() && !state.isSinging) {
 			poseStack.pushPose();
 
-			poseStack.mulPose(Axis.XP.rotationDegrees(-180F));
+			poseStack.rotateDegrees(Axis.XP, (-180F));
 			poseStack.translate(0F, -1F, 2.25F);
 
 			stack.submit(poseStack, submitNodeCollector, packedLight, OverlayTexture.NO_OVERLAY, state.outlineColor);

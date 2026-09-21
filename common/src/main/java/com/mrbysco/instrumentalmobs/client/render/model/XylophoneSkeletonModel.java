@@ -18,8 +18,8 @@ public class XylophoneSkeletonModel extends SkeletonModel<XylophoneRenderState> 
 	public void setupAnim(@NotNull XylophoneRenderState state) {
 		super.setupAnim(state);
 		if (state.isPlaying) {
-			float f = Mth.sin(state.attackTime * (float) Math.PI);
-			float f1 = Mth.sin((1.0F - (1.0F - state.attackTime) * (1.0F - state.attackTime)) * (float) Math.PI);
+			float f = Mth.sin(state.swingAnimation * (float) Math.PI);
+			float f1 = Mth.sin((1.0F - (1.0F - state.swingAnimation) * (1.0F - state.swingAnimation)) * (float) Math.PI);
 			this.rightArm.zRot = 0.0F;
 			this.leftArm.zRot = 0.0F;
 			this.rightArm.yRot = -(0.1F - f * 0.6F);

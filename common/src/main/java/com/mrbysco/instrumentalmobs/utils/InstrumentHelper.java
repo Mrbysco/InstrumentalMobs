@@ -25,7 +25,7 @@ public class InstrumentHelper {
 				double zDist = collidingEntity.getZ() - livingEntity.getZ() + level.getRandom().nextDouble() - level.getRandom().nextDouble();
 				double distance = Math.sqrt(xDist * xDist + zDist * zDist);
 
-				collidingEntity.hurtMarked = true;
+				collidingEntity.syncVelocity = true;
 				collidingEntity.push(0.5 * xDist / distance, 5.0D / (10.0D + distance), 0.5 * zDist / distance);
 
 				if (level.getRandom().nextDouble() <= InstrumentalConfig.COMMON.soundDamageChance.get()) {
