@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
@@ -62,14 +63,14 @@ public class InstrumentalMobsFabric implements ModInitializer {
 
 
 	public void addSpawns() {
-		BiomeModifications.addSpawn(getContext(EntityType.HUSK), MobCategory.MONSTER, InstrumentalEntities.CYMBAL_HUSK.get(), 16, 4, 4);
-		BiomeModifications.addSpawn(getContext(EntityType.ZOMBIE), MobCategory.MONSTER, InstrumentalEntities.DRUM_ZOMBIE.get(), 16, 4, 4);
-		BiomeModifications.addSpawn(getContext(EntityType.CREEPER), MobCategory.MONSTER, InstrumentalEntities.FRENCH_HORN_CREEPER.get(), 20, 4, 4);
-		BiomeModifications.addSpawn(getContext(EntityType.SPIDER), MobCategory.MONSTER, InstrumentalEntities.MARACA_SPIDER.get(), 20, 4, 4);
-		BiomeModifications.addSpawn(getContext(EntityType.GHAST), MobCategory.MONSTER, InstrumentalEntities.MICROPHONE_GHAST.get(), 20, 4, 4);
-		BiomeModifications.addSpawn(getContext(EntityType.ENDERMAN), MobCategory.MONSTER, InstrumentalEntities.TUBA_ENDERMAN.get(), 2, 4, 4);
-		BiomeModifications.addSpawn(getContext(EntityType.SKELETON), MobCategory.MONSTER, InstrumentalEntities.XYLOPHONE_SKELETON.get(), 20, 4, 4);
-		BiomeModifications.addSpawn(getContext(EntityType.SKELETON), MobCategory.MONSTER, InstrumentalEntities.TRUMPET_SKELETON.get(), 20, 4, 4);
+		BiomeModifications.addSpawn(getContext(EntityTypes.HUSK), MobCategory.MONSTER, InstrumentalEntities.CYMBAL_HUSK.get(), 16, 4, 4);
+		BiomeModifications.addSpawn(getContext(EntityTypes.ZOMBIE), MobCategory.MONSTER, InstrumentalEntities.DRUM_ZOMBIE.get(), 16, 4, 4);
+		BiomeModifications.addSpawn(getContext(EntityTypes.CREEPER), MobCategory.MONSTER, InstrumentalEntities.FRENCH_HORN_CREEPER.get(), 20, 4, 4);
+		BiomeModifications.addSpawn(getContext(EntityTypes.SPIDER), MobCategory.MONSTER, InstrumentalEntities.MARACA_SPIDER.get(), 20, 4, 4);
+		BiomeModifications.addSpawn(getContext(EntityTypes.GHAST), MobCategory.MONSTER, InstrumentalEntities.MICROPHONE_GHAST.get(), 20, 4, 4);
+		BiomeModifications.addSpawn(getContext(EntityTypes.ENDERMAN), MobCategory.MONSTER, InstrumentalEntities.TUBA_ENDERMAN.get(), 2, 4, 4);
+		BiomeModifications.addSpawn(getContext(EntityTypes.SKELETON), MobCategory.MONSTER, InstrumentalEntities.XYLOPHONE_SKELETON.get(), 20, 4, 4);
+		BiomeModifications.addSpawn(getContext(EntityTypes.SKELETON), MobCategory.MONSTER, InstrumentalEntities.TRUMPET_SKELETON.get(), 20, 4, 4);
 	}
 
 	private Predicate<BiomeSelectionContext> getContext(EntityType<?> type) {

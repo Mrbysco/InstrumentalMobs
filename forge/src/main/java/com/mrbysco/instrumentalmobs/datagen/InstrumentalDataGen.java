@@ -21,6 +21,7 @@ import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
@@ -55,14 +56,14 @@ public class InstrumentalDataGen {
 		final RegistrySetBuilder registryBuilder = new RegistrySetBuilder();
 		registryBuilder.add(Registries.DAMAGE_TYPE, InstrumentalDamageTypeProvider::bootstrap);
 		registryBuilder.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, context -> {
-			registerModifier(context, EntityType.HUSK, InstrumentalEntities.CYMBAL_HUSK.get(), 5);
-			registerModifier(context, EntityType.ZOMBIE, InstrumentalEntities.DRUM_ZOMBIE.get(), 5);
-			registerModifier(context, EntityType.CREEPER, InstrumentalEntities.FRENCH_HORN_CREEPER.get(), 5);
-			registerModifier(context, EntityType.SPIDER, InstrumentalEntities.MARACA_SPIDER.get(), 5);
-			registerModifier(context, EntityType.GHAST, InstrumentalEntities.MICROPHONE_GHAST.get(), 5);
-			registerModifier(context, EntityType.ENDERMAN, InstrumentalEntities.TUBA_ENDERMAN.get(), 5);
-			registerModifier(context, EntityType.SKELETON, InstrumentalEntities.XYLOPHONE_SKELETON.get(), 5);
-			registerModifier(context, EntityType.SKELETON, InstrumentalEntities.TRUMPET_SKELETON.get(), 5);
+			registerModifier(context, EntityTypes.HUSK, InstrumentalEntities.CYMBAL_HUSK.get(), 5);
+			registerModifier(context, EntityTypes.ZOMBIE, InstrumentalEntities.DRUM_ZOMBIE.get(), 5);
+			registerModifier(context, EntityTypes.CREEPER, InstrumentalEntities.FRENCH_HORN_CREEPER.get(), 5);
+			registerModifier(context, EntityTypes.SPIDER, InstrumentalEntities.MARACA_SPIDER.get(), 5);
+			registerModifier(context, EntityTypes.GHAST, InstrumentalEntities.MICROPHONE_GHAST.get(), 5);
+			registerModifier(context, EntityTypes.ENDERMAN, InstrumentalEntities.TUBA_ENDERMAN.get(), 5);
+			registerModifier(context, EntityTypes.SKELETON, InstrumentalEntities.XYLOPHONE_SKELETON.get(), 5);
+			registerModifier(context, EntityTypes.SKELETON, InstrumentalEntities.TRUMPET_SKELETON.get(), 5);
 		});
 		// We need the BIOME registry to be present, so we can use a biome tag, doesn't matter that it's empty
 		registryBuilder.add(Registries.BIOME, context -> {

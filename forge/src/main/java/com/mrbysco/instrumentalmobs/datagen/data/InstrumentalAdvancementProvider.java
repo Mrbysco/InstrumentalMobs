@@ -9,9 +9,9 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.DisplayInfo;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.InventoryChangeTrigger;
-import net.minecraft.advancements.criterion.KilledTrigger;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
+import net.minecraft.advancements.triggers.KilledTrigger;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
@@ -89,7 +89,9 @@ public class InstrumentalAdvancementProvider extends AdvancementProvider {
 			Identifier registryLocation = registryObject.getId();
 			Item item = registryObject.get();
 			if (registryLocation != null) {
-				Advancement.Builder.advancement().display(simpleDisplay(item, registryLocation.getPath())).parent(root).addCriterion("instrument", InventoryChangeTrigger.TriggerInstance.hasItems(item)).save(consumer, rootID(registryLocation.getPath()));
+				Advancement.Builder.advancement().display(simpleDisplay(item, registryLocation.getPath())).parent(root)
+						.addCriterion("instrument", InventoryChangeTrigger.TriggerInstance.hasItems(item))
+						.save(consumer, rootID(registryLocation.getPath()));
 			}
 		}
 
