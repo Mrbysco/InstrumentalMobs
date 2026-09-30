@@ -3,10 +3,9 @@ package com.mrbysco.instrumentalmobs.modifier;
 import com.mojang.serialization.MapCodec;
 import com.mrbysco.instrumentalmobs.init.InstrumentalModifiers;
 import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedList;
-import net.minecraft.util.valueproviders.ConstantInt;
-import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
@@ -23,7 +22,7 @@ public record AddRelativeSpawnBiomeModifier(EntityType<?> originalType,
                                             EntityType<?> newType,
                                             int relativeWeight) implements BiomeModifier {
 	@Override
-	public void modify(Holder<Biome> biome, Phase phase, Builder builder) {
+	public void modify(RegistryAccess registries, Holder<Biome> biome, Phase phase, Builder builder) {
 		if (phase == Phase.ADD) {
 			MobSpawnSettingsBuilder spawns = builder.getMobSpawnSettings();
 			WeightedList.Builder<MobSpawnSettings.SpawnerData> spawner = spawns.getSpawner(originalType.getCategory());
