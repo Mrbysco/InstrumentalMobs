@@ -29,7 +29,7 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 public class InstrumentalMobsNeoForge {
 
 	public InstrumentalMobsNeoForge(IEventBus eventBus, Dist dist, ModContainer container) {
-		container.registerConfig(ModConfig.Type.COMMON, InstrumentalConfig.commonSpec);
+		container.registerConfig(ModConfig.Type.LOCAL, InstrumentalConfig.commonSpec);
 
 		InstrumentalModifiers.BIOME_MODIFIER_SERIALIZERS.register(eventBus);
 
