@@ -13,7 +13,8 @@ import net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.MobSpawnSettingsBuilder;
 import net.neoforged.neoforge.common.world.ModifiableBiomeInfo.BiomeInfo.Builder;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +26,8 @@ public record AddRelativeSpawnBiomeModifier(EntityType<?> originalType,
 	public void modify(RegistryAccess registries, Holder<Biome> biome, Phase phase, Builder builder) {
 		if (phase == Phase.ADD) {
 			MobSpawnSettingsBuilder spawns = builder.getMobSpawnSettings();
-			WeightedList.Builder<MobSpawnSettings.SpawnerData> spawner = spawns.getSpawner(originalType.getCategory());
+			WeightedList.@Nullable Builder<MobSpawnSettings.SpawnerData> spawner = spawns.getSpawner(originalType.getCategory());
+			if (spawner == null) return;
 			List<Weighted<SpawnerData>> addedSpawns = new ArrayList<>(); //Add the spawns to this list to avoid modifying the original list
 			final List<Weighted<SpawnerData>> spawnsList = spawner.getList();
 			for (Weighted<SpawnerData> entry : spawnsList) {
@@ -41,9 +43,8 @@ public record AddRelativeSpawnBiomeModifier(EntityType<?> originalType,
 		}
 	}
 
-	@NotNull
 	@Override
-	public MapCodec<? extends BiomeModifier> codec() {
+	public @NonNull MapCodec<? extends BiomeModifier> codec() {
 		return InstrumentalModifiers.ADD_RELATIVE_MOB_SPAWNS.get();
 	}
 }
