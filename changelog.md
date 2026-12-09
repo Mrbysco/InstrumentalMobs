@@ -1,1 +1,1 @@
-* Fix crash upon loading world (Neoforge)
+* Update to 26.4
