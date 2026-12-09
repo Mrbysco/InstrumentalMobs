@@ -6,10 +6,8 @@ import com.mrbysco.instrumentalmobs.registration.RegistryObject;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.core.registries.SingleRegistryBootstrap;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.EntityLootSubProvider;
-import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.ItemTags;
@@ -18,7 +16,6 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -26,14 +23,12 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.TagEntry;
 import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
-import java.util.List;
 import java.util.Set;
 import java.util.stream.Stream;
 
@@ -52,19 +47,9 @@ import static com.mrbysco.instrumentalmobs.registration.InstrumentalRegistry.DRU
 
 public class InstrumentalLoot {
 
-	public static SingleRegistryBootstrap<LootTable> create() {
-		return new LootTableProvider(
-				BuiltInLootTables.all(),
-				List.of(
-						new LootTableProvider.SubProviderEntry(InstrumentalBlocks::new, LootContextParamSets.BLOCK),
-						new LootTableProvider.SubProviderEntry(InstrumentalEntityLoot::new, LootContextParamSets.ENTITY)
-				)
-		);
-	}
+	public static class InstrumentalBlocks extends BlockLootSubProvider {
 
-	private static class InstrumentalBlocks extends BlockLootSubProvider {
-
-		protected InstrumentalBlocks(LootTableSubProvider.Context context) {
+		public InstrumentalBlocks(LootTableSubProvider.Context context) {
 			super(Set.of(), FeatureFlags.REGISTRY.allFlags(), context);
 		}
 
@@ -79,11 +64,11 @@ public class InstrumentalLoot {
 		}
 	}
 
-	private static class InstrumentalEntityLoot extends EntityLootSubProvider {
+	public static class InstrumentalEntityLoot extends EntityLootSubProvider {
 		private final HolderGetter<EntityType<?>> entities;
 		private final HolderGetter<Enchantment> enchantments;
 
-		protected InstrumentalEntityLoot(LootTableSubProvider.Context context) {
+		public InstrumentalEntityLoot(LootTableSubProvider.Context context) {
 			super(FeatureFlags.REGISTRY.allFlags(), context);
 			this.entities = output.lookup(Registries.ENTITY_TYPE);
 			this.enchantments = output.lookup(Registries.ENCHANTMENT);

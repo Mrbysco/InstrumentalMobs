@@ -15,8 +15,6 @@ import net.minecraft.advancements.triggers.KilledTrigger;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.core.registries.SingleRegistryBootstrap;
-import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.data.advancements.AdvancementSubProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.Component;
@@ -27,117 +25,109 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
-import java.util.List;
 import java.util.Optional;
 
-public class InstrumentalAdvancementProvider {
+public class InstrumentalAdvancementProvider extends AdvancementSubProvider {
+	private final HolderGetter<EntityType<?>> entities;
 
-	public static SingleRegistryBootstrap<Advancement> create() {
-		return new AdvancementProvider(List.of(InstrumentalAdvancements::new));
+	public InstrumentalAdvancementProvider(BootstrapContext<Advancement> output) {
+		super(output);
+		this.entities = output.lookup(Registries.ENTITY_TYPE);
 	}
 
-	public static class InstrumentalAdvancements extends AdvancementSubProvider {
-		private final HolderGetter<EntityType<?>> entities;
+	@Override
+	public void generate() {
+		//Root advancement
+		AdvancementHolder root = Advancement.Builder.advancement()
+				.display(rootDisplay(Items.NOTE_BLOCK, advancementPrefix("root" + ".title"),
+						advancementPrefix("root" + ".desc"),
+						Identifier.withDefaultNamespace("textures/block/yellow_wool.png")))
+				.addCriterion("french_horn_creeper", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
+						.of(entities, InstrumentalEntities.FRENCH_HORN_CREEPER.get())))
+				.addCriterion("tuba_enderman", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
+						.of(entities, InstrumentalEntities.TUBA_ENDERMAN.get())))
+				.addCriterion("drum_zombie", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
+						.of(entities, InstrumentalEntities.DRUM_ZOMBIE.get())))
+				.addCriterion("cymbal_husk", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
+						.of(entities, InstrumentalEntities.CYMBAL_HUSK.get())))
+				.addCriterion("xylophone_skeleton", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
+						.of(entities, InstrumentalEntities.XYLOPHONE_SKELETON.get())))
+				.addCriterion("maraca_spider", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
+						.of(entities, InstrumentalEntities.MARACA_SPIDER.get())))
+				.addCriterion("microphone_ghast", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
+						.of(entities, InstrumentalEntities.MICROPHONE_GHAST.get())))
+				.requirements(AdvancementRequirements.Strategy.OR).save(this.output, rootID("root"));
 
-		public InstrumentalAdvancements(BootstrapContext<Advancement> output) {
-			super(output);
-			this.entities = output.lookup(Registries.ENTITY_TYPE);
+		//Generate an advancement for every instrument
+		addInstrumentAdvancement(InstrumentalRegistry.CYMBALS, root);
+		addInstrumentAdvancement(InstrumentalRegistry.DRUM_ITEM, root);
+		addInstrumentAdvancement(InstrumentalRegistry.FRENCH_HORN, root);
+		addInstrumentAdvancement(InstrumentalRegistry.MARACAS, root);
+		addInstrumentAdvancement(InstrumentalRegistry.MICROPHONE, root);
+		addInstrumentAdvancement(InstrumentalRegistry.TUBA, root);
+		addInstrumentAdvancement(InstrumentalRegistry.XYLOPHONE, root);
+		addInstrumentAdvancement(InstrumentalRegistry.TRUMPET, root);
+	}
+
+	/**
+	 * Generate an advancement for picking up an instrument
+	 *
+	 * @param registryObject The registry object of the instrument
+	 * @param root           The root advancement
+	 */
+	public void addInstrumentAdvancement(RegistryObject<Item> registryObject, AdvancementHolder root) {
+		Identifier registryLocation = registryObject.getId();
+		Item item = registryObject.get();
+		if (registryLocation != null) {
+			Advancement.Builder.advancement().display(simpleDisplay(item, registryLocation.getPath())).parent(root)
+					.addCriterion("instrument", InventoryChangeTrigger.TriggerInstance.hasItems(item))
+					.save(this.output, rootID(registryLocation.getPath()));
 		}
+	}
 
-		@Override
-		public void generate() {
-			//Root advancement
-			AdvancementHolder root = Advancement.Builder.advancement()
-					.display(rootDisplay(Items.NOTE_BLOCK, advancementPrefix("root" + ".title"),
-							advancementPrefix("root" + ".desc"),
-							Identifier.withDefaultNamespace("textures/block/yellow_wool.png")))
-					.addCriterion("french_horn_creeper", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(entities, InstrumentalEntities.FRENCH_HORN_CREEPER.get())))
-					.addCriterion("tuba_enderman", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(entities, InstrumentalEntities.TUBA_ENDERMAN.get())))
-					.addCriterion("drum_zombie", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(entities, InstrumentalEntities.DRUM_ZOMBIE.get())))
-					.addCriterion("cymbal_husk", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(entities, InstrumentalEntities.CYMBAL_HUSK.get())))
-					.addCriterion("xylophone_skeleton", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(entities, InstrumentalEntities.XYLOPHONE_SKELETON.get())))
-					.addCriterion("maraca_spider", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(entities, InstrumentalEntities.MARACA_SPIDER.get())))
-					.addCriterion("microphone_ghast", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity()
-							.of(entities, InstrumentalEntities.MICROPHONE_GHAST.get())))
-					.requirements(AdvancementRequirements.Strategy.OR).save(this.output, rootID("root"));
+	/**
+	 * Generate a root DisplayInfo object.
+	 *
+	 * @param icon       The icon to use.
+	 * @param titleKey   The title key.
+	 * @param descKey    The description key.
+	 * @param background The background texture.
+	 * @return The DisplayInfo object.
+	 */
+	protected DisplayInfo rootDisplay(ItemLike icon, String titleKey, String descKey, Identifier background) {
+		return new DisplayInfo(new ItemStackTemplate(icon.asItem()), Component.translatable(titleKey),
+				Component.translatable(descKey), Optional.of(new ClientAsset.ResourceTexture(background)),
+				AdvancementType.TASK, true, true, false);
+	}
 
-			//Generate an advancement for every instrument
-			addInstrumentAdvancement(InstrumentalRegistry.CYMBALS, root);
-			addInstrumentAdvancement(InstrumentalRegistry.DRUM_ITEM, root);
-			addInstrumentAdvancement(InstrumentalRegistry.FRENCH_HORN, root);
-			addInstrumentAdvancement(InstrumentalRegistry.MARACAS, root);
-			addInstrumentAdvancement(InstrumentalRegistry.MICROPHONE, root);
-			addInstrumentAdvancement(InstrumentalRegistry.TUBA, root);
-			addInstrumentAdvancement(InstrumentalRegistry.XYLOPHONE, root);
-			addInstrumentAdvancement(InstrumentalRegistry.TRUMPET, root);
-		}
+	/**
+	 * Generate a simple DisplayInfo object.
+	 *
+	 * @param icon The icon to use.
+	 * @param name The name of the advancement.
+	 * @return The DisplayInfo object.
+	 */
+	protected DisplayInfo simpleDisplay(ItemLike icon, String name) {
+		return new DisplayInfo(new ItemStackTemplate(icon.asItem()), Component.translatable(advancementPrefix(name + ".title")), Component.translatable(advancementPrefix(name + ".desc")), Optional.empty(), AdvancementType.TASK, true, false, false);
+	}
 
-		/**
-		 * Generate an advancement for picking up an instrument
-		 *
-		 * @param registryObject The registry object of the instrument
-		 * @param root           The root advancement
-		 */
-		public void addInstrumentAdvancement(RegistryObject<Item> registryObject, AdvancementHolder root) {
-			Identifier registryLocation = registryObject.getId();
-			Item item = registryObject.get();
-			if (registryLocation != null) {
-				Advancement.Builder.advancement().display(simpleDisplay(item, registryLocation.getPath())).parent(root)
-						.addCriterion("instrument", InventoryChangeTrigger.TriggerInstance.hasItems(item))
-						.save(this.output, rootID(registryLocation.getPath()));
-			}
-		}
+	/**
+	 * Generate an advancement prefix.
+	 *
+	 * @param name The name of the advancement.
+	 * @return The prefix.
+	 */
+	private String advancementPrefix(String name) {
+		return "advancement." + Constants.MOD_ID + "." + name;
+	}
 
-		/**
-		 * Generate a root DisplayInfo object.
-		 *
-		 * @param icon       The icon to use.
-		 * @param titleKey   The title key.
-		 * @param descKey    The description key.
-		 * @param background The background texture.
-		 * @return The DisplayInfo object.
-		 */
-		protected DisplayInfo rootDisplay(ItemLike icon, String titleKey, String descKey, Identifier background) {
-			return new DisplayInfo(new ItemStackTemplate(icon.asItem()), Component.translatable(titleKey),
-					Component.translatable(descKey), Optional.of(new ClientAsset.ResourceTexture(background)),
-					AdvancementType.TASK, true, true, false);
-		}
-
-		/**
-		 * Generate a simple DisplayInfo object.
-		 *
-		 * @param icon The icon to use.
-		 * @param name The name of the advancement.
-		 * @return The DisplayInfo object.
-		 */
-		protected DisplayInfo simpleDisplay(ItemLike icon, String name) {
-			return new DisplayInfo(new ItemStackTemplate(icon.asItem()), Component.translatable(advancementPrefix(name + ".title")), Component.translatable(advancementPrefix(name + ".desc")), Optional.empty(), AdvancementType.TASK, true, false, false);
-		}
-
-		/**
-		 * Generate an advancement prefix.
-		 *
-		 * @param name The name of the advancement.
-		 * @return The prefix.
-		 */
-		private String advancementPrefix(String name) {
-			return "advancement." + Constants.MOD_ID + "." + name;
-		}
-
-		/**
-		 * Generate a root advancement ID.
-		 *
-		 * @param name The name of the advancement.
-		 * @return The advancement ID.
-		 */
-		private String rootID(String name) {
-			return Constants.modLoc("main/" + name).toString();
-		}
+	/**
+	 * Generate a root advancement ID.
+	 *
+	 * @param name The name of the advancement.
+	 * @return The advancement ID.
+	 */
+	private String rootID(String name) {
+		return Constants.modLoc("main/" + name).toString();
 	}
 }
