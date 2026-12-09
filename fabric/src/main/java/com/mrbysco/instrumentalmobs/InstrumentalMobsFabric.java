@@ -4,7 +4,9 @@ import com.mrbysco.instrumentalmobs.config.InstrumentalConfig;
 import com.mrbysco.instrumentalmobs.entities.CymbalHusk;
 import com.mrbysco.instrumentalmobs.entities.MicrophoneGhast;
 import com.mrbysco.instrumentalmobs.registration.InstrumentalEntities;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.client.ConfigScreenFactoryRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
@@ -23,14 +25,14 @@ import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
 import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.fml.config.ModConfig;
 
 import java.util.function.Predicate;
 
 public class InstrumentalMobsFabric implements ModInitializer {
 	@Override
 	public void onInitialize() {
-		ConfigRegistry.INSTANCE.register(Constants.MOD_ID, ModConfig.Type.COMMON, InstrumentalConfig.commonSpec);
+		ConfigRegistry.INSTANCE.register(Constants.MOD_ID, ModConfig.Type.LOCAL, InstrumentalConfig.commonSpec);
+		ConfigScreenFactoryRegistry.INSTANCE.register(Constants.MOD_ID);
 
 		CommonClass.init();
 

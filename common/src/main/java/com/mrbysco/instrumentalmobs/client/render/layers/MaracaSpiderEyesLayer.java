@@ -10,7 +10,7 @@ import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 
 public class MaracaSpiderEyesLayer extends EyesLayer<MaracaRenderState, MaracaSpiderModel> {
-	private static final RenderType RENDER_TYPE = RenderTypes.eyes(Identifier.withDefaultNamespace("textures/entity/spider_eyes.png"));
+	private static final RenderType SPIDER_EYES = RenderTypes.eyes(Identifier.withDefaultNamespace("textures/entity/spider/spider_eyes.png"));
 
 	public MaracaSpiderEyesLayer(RenderLayerParent<MaracaRenderState, MaracaSpiderModel> layerParent) {
 		super(layerParent);
@@ -19,6 +19,6 @@ public class MaracaSpiderEyesLayer extends EyesLayer<MaracaRenderState, MaracaSp
 	@NotNull
 	@Override
 	public RenderType renderType() {
-		return RENDER_TYPE;
+		return SPIDER_EYES;
 	}
 }

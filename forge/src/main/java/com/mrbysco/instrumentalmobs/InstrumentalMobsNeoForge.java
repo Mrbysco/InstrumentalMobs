@@ -40,7 +40,6 @@ public class InstrumentalMobsNeoForge {
 
 		if (dist.isClient()) {
 			container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-			eventBus.addListener(ClientHandler::registerEntityRenders);
 		}
 	}
 

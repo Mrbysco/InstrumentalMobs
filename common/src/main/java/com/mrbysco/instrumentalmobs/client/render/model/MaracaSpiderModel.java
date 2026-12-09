@@ -1,20 +1,17 @@
 package com.mrbysco.instrumentalmobs.client.render.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import com.mrbysco.instrumentalmobs.client.render.state.MaracaRenderState;
 import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3f;
 
 import java.util.Random;
 
-public class MaracaSpiderModel extends EntityModel<MaracaRenderState> implements ArmedModel {
+public class MaracaSpiderModel extends EntityModel<MaracaRenderState> implements ArmedModel<MaracaRenderState> {
 	private Random random = new Random();
 	private final ModelPart head;
 	private final ModelPart rightHindLeg;
@@ -71,7 +68,7 @@ public class MaracaSpiderModel extends EntityModel<MaracaRenderState> implements
 		this.rightFrontLeg.zRot += f9;
 		this.leftFrontLeg.zRot -= f9;
 		if (state.isAttacking && random.nextFloat() > 0.5F) {
-			float randAngle = (float) random.nextInt(45);
+			float randAngle = (float) Math.toRadians(random.nextInt(45));
 			this.rightFrontLeg.yRot += randAngle;
 			this.leftFrontLeg.yRot += randAngle;
 		}
@@ -82,15 +79,10 @@ public class MaracaSpiderModel extends EntityModel<MaracaRenderState> implements
 	}
 
 	@Override
-	public void translateToHand(EntityRenderState renderState, HumanoidArm arm, PoseStack poseStack) {
+	public void translateToHand(MaracaRenderState state, HumanoidArm arm, PoseStack poseStack) {
 		this.getLegForSide(arm).translateAndRotate(poseStack);
-		poseStack.rotateDegrees(Axis.XP, (-90.0F));
-		poseStack.rotateDegrees(Axis.YP, (180.0F));
-		poseStack.rotateDegrees(Axis.XP, (90.0F));
+
 		boolean flag = arm == HumanoidArm.LEFT;
-
-		poseStack.rotateDegrees(Axis.of(new Vector3f(0.0F, flag ? -0.23F : 0.23F, flag ? -0.23F : 0.23F)), (90F));
-
-		poseStack.translate((float) (flag ? 0.315F : -0.6125F), flag ? -0.125F : -1.3125F, flag ? -0.6875F : 0.425F);
+		poseStack.translate((double) ((float) (flag ? -1 : 1) / 16.0F), 0.125D, -0.1D);
 	}
 }

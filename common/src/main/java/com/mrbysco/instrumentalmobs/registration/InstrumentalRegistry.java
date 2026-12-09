@@ -16,7 +16,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 
 public class InstrumentalRegistry {
@@ -25,7 +25,7 @@ public class InstrumentalRegistry {
 	public static final RegistrationProvider<Item> ITEMS = RegistrationProvider.get(BuiltInRegistries.ITEM, Constants.MOD_ID);
 	public static final RegistrationProvider<CreativeModeTab> CREATIVE_MODE_TABS = RegistrationProvider.get(Registries.CREATIVE_MODE_TAB, Constants.MOD_ID);
 
-	public static final RegistryObject<Block> DRUM_BLOCK = BLOCKS.register("drum_block", () -> new DrumBlock(Block.Properties.of().setId(getBlockKey("drum_block")).mapColor(MapColor.SNOW).ignitedByLava().strength(0.8F).sound(SoundType.WOOL).noOcclusion()));
+	public static final RegistryObject<Block> DRUM_BLOCK = BLOCKS.register("drum_block", () -> new DrumBlock(Block.Properties.of().setId(getBlockKey("drum_block")).mapColor(MapColor.SNOW).ignitedByLava().strength(0.8F).sound(BlockSoundSets.WOOL).noOcclusion()));
 	public static final RegistryObject<Item> DRUM_BLOCK_ITEM = ITEMS.register("drum_block", () -> new BlockItem(DRUM_BLOCK.get(), (new Item.Properties().setId(getKey("drum_block")).useBlockDescriptionPrefix())));
 	public static final RegistryObject<Item> DRUM_ITEM = ITEMS.register("drum", () -> new DrumInstrument((new Item.Properties()).setId(getKey("drum")).stacksTo(1).durability(140), InstrumentalSounds.DRUM_SOUND, 30, 40));
 
@@ -39,14 +39,14 @@ public class InstrumentalRegistry {
 	public static final RegistryObject<Item> XYLOPHONE = ITEMS.register("xylophone", () -> (new InstrumentItem((new Item.Properties()).setId(getKey("xylophone")).stacksTo(1).durability(160), InstrumentalSounds.XYLOPHONE_SOUND, 30, 30)));
 	public static final RegistryObject<Item> TRUMPET = ITEMS.register("trumpet", () -> (new InstrumentItem((new Item.Properties()).setId(getKey("trumpet")).stacksTo(1).durability(160), InstrumentalSounds.TRUMPET_SOUND, 30, 30)));
 
-	public static final RegistryObject<Item> CYMBAL_HUSK_SPAWN_EGG = ITEMS.register("cymbal_husk_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawnEgg(InstrumentalEntities.CYMBAL_HUSK.get()).setId(getKey("cymbal_husk_spawn_egg")))));
-	public static final RegistryObject<Item> DRUM_ZOMBIE_SPAWN_EGG = ITEMS.register("drum_zombie_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawnEgg(InstrumentalEntities.DRUM_ZOMBIE.get()).setId(getKey("drum_zombie_spawn_egg")))));
-	public static final RegistryObject<Item> FRENCH_HORN_CREEPER_SPAWN_EGG = ITEMS.register("french_horn_creeper_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawnEgg(InstrumentalEntities.FRENCH_HORN_CREEPER.get()).setId(getKey("french_horn_creeper_spawn_egg")))));
-	public static final RegistryObject<Item> MARACA_SPIDER_SPAWN_EGG = ITEMS.register("maraca_spider_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawnEgg(InstrumentalEntities.MARACA_SPIDER.get()).setId(getKey("maraca_spider_spawn_egg")))));
-	public static final RegistryObject<Item> MICROPHONE_GHAST_SPAWN_EGG = ITEMS.register("microphone_ghast_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawnEgg(InstrumentalEntities.MICROPHONE_GHAST.get()).setId(getKey("microphone_ghast_spawn_egg")))));
-	public static final RegistryObject<Item> TUBA_ENDERMAN_SPAWN_EGG = ITEMS.register("tuba_enderman_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawnEgg(InstrumentalEntities.TUBA_ENDERMAN.get()).setId(getKey("tuba_enderman_spawn_egg")))));
-	public static final RegistryObject<Item> XYLOPHONE_SKELETON_SPAWN_EGG = ITEMS.register("xylophone_skeleton_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawnEgg(InstrumentalEntities.XYLOPHONE_SKELETON.get()).setId(getKey("xylophone_skeleton_spawn_egg")))));
-	public static final RegistryObject<Item> TRUMPET_SKELETON_SPAWN_EGG = ITEMS.register("trumpet_skeleton_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawnEgg(InstrumentalEntities.TRUMPET_SKELETON.get()).setId(getKey("trumpet_skeleton_spawn_egg")))));
+	public static final RegistryObject<Item> CYMBAL_HUSK_SPAWN_EGG = ITEMS.register("cymbal_husk_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawns(InstrumentalEntities.CYMBAL_HUSK.get()).setId(getKey("cymbal_husk_spawn_egg")))));
+	public static final RegistryObject<Item> DRUM_ZOMBIE_SPAWN_EGG = ITEMS.register("drum_zombie_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawns(InstrumentalEntities.DRUM_ZOMBIE.get()).setId(getKey("drum_zombie_spawn_egg")))));
+	public static final RegistryObject<Item> FRENCH_HORN_CREEPER_SPAWN_EGG = ITEMS.register("french_horn_creeper_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawns(InstrumentalEntities.FRENCH_HORN_CREEPER.get()).setId(getKey("french_horn_creeper_spawn_egg")))));
+	public static final RegistryObject<Item> MARACA_SPIDER_SPAWN_EGG = ITEMS.register("maraca_spider_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawns(InstrumentalEntities.MARACA_SPIDER.get()).setId(getKey("maraca_spider_spawn_egg")))));
+	public static final RegistryObject<Item> MICROPHONE_GHAST_SPAWN_EGG = ITEMS.register("microphone_ghast_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawns(InstrumentalEntities.MICROPHONE_GHAST.get()).setId(getKey("microphone_ghast_spawn_egg")))));
+	public static final RegistryObject<Item> TUBA_ENDERMAN_SPAWN_EGG = ITEMS.register("tuba_enderman_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawns(InstrumentalEntities.TUBA_ENDERMAN.get()).setId(getKey("tuba_enderman_spawn_egg")))));
+	public static final RegistryObject<Item> XYLOPHONE_SKELETON_SPAWN_EGG = ITEMS.register("xylophone_skeleton_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawns(InstrumentalEntities.XYLOPHONE_SKELETON.get()).setId(getKey("xylophone_skeleton_spawn_egg")))));
+	public static final RegistryObject<Item> TRUMPET_SKELETON_SPAWN_EGG = ITEMS.register("trumpet_skeleton_spawn_egg", () -> new SpawnEggItem((new Item.Properties().spawns(InstrumentalEntities.TRUMPET_SKELETON.get()).setId(getKey("trumpet_skeleton_spawn_egg")))));
 
 	private static ResourceKey<Item> getKey(String name) {
 		return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name));
